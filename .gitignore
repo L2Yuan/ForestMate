@@ -1,0 +1,11 @@
+node_modules/
+dist/
+exports/
+docs/
+.forestmate/
+server/target/
+AGENTS.md
+.env
+.env.*
+*.dump
+*.log

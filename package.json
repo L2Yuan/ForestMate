@@ -1,0 +1,24 @@
+{
+  "name": "forestmate-scene",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "models": "node scripts/models/export-tree-models.mjs",
+    "check:models": "node scripts/models/export-tree-models.mjs && node scripts/models/check-tree-models.mjs",
+    "check:maps": "node scripts/check-map-series.mjs && node scripts/check-cliff-seams.mjs",
+    "preview": "vite preview --host 127.0.0.1",
+    "check:focus": "node scripts/check-focus.mjs"
+  },
+  "dependencies": {
+    "lucide-react": "^1.88.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "0.186.1"
+  },
+  "devDependencies": {
+    "vite": "8.3.5"
+  }
+}

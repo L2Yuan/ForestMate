@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import {emptyState,begin,effectiveMs,pauseOrResume,finish} from '../src/focus-state.js';
+const setup=(minutes=25)=>{const s=emptyState();s.tasks.push({id:'task',title:'数据库设计'});begin(s,{id:'one',taskId:'task',minutes,type:'编程',map:'meadow'},0);return s;};
+let s=setup();pauseOrResume(s,60000);assert.equal(effectiveMs(s.session,300000),60000);pauseOrResume(s,300000);assert.equal(effectiveMs(s.session,360000),120000);
+s=JSON.parse(JSON.stringify(s));assert.equal(effectiveMs(s.session,420000),180000);
+assert.equal(finish(s,'early',479999).saved,false);assert.equal(s.records.length,0);
+s=setup();let r=finish(s,'early',300000);assert.equal(r.minutes,5);assert.equal(r.points,1);assert.equal(r.plant,'最小灌木丛');assert.equal(finish(s,'early',400000),null);assert.equal(s.records.length,1);
+s=setup();r=finish(s,'abandon',660000);assert.equal(r.plant,'枯树');assert.equal(r.points,0);assert.equal(r.minutes,11);
+s=setup();r=finish(s,'early',3600000);assert.equal(r.endType,'complete');assert.equal(r.minutes,25);assert.equal(r.endedAt,1500000);assert(!s.tasks[0].done);
+for(const minutes of [0,9,11,181])assert.throws(()=>setup(minutes));
+s=setup();assert.throws(()=>begin(s,{taskId:'task',minutes:25}));
+console.log('Focus: pause, reload, five-minute boundary, abandonment, completion time and duplicate settlement passed.');

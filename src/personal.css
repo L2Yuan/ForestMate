@@ -1,0 +1,16 @@
+#account-form{display:grid;gap:12px}
+#account-form [hidden]{display:none!important}
+#account-form label{display:grid;gap:5px}
+#account-form .signup-error{font-size:.85rem;color:#993f2c;font-weight:500}
+#account-form .signup-error:empty{display:none}
+#account-form input[aria-invalid="true"]{border-color:#a44732}
+#account-error{color:#90503b;white-space:pre-line;margin:0}
+.forest-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:.86rem}
+.forest-tools label{display:inline-flex;align-items:center;gap:4px}
+.forest-tools input[type=date]{width:auto;max-width:11em}
+.forest-tools input[type=checkbox]{width:auto}
+#week-summary{font-size:.85rem;color:#425c51}
+#account-button{cursor:pointer}
+
+#account-button{font-size:14px;max-width:13em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#stats-values{white-space:pre-line;line-height:1.9;margin:16px 0}#stats-tasks{padding-left:20px;max-height:28vh;overflow:auto}#stats-tasks li{margin:6px 0;overflow-wrap:anywhere}#stats-dialog label{display:grid;gap:6px}
