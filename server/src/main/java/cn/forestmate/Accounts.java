@@ -59,7 +59,8 @@ class Accounts {
     }
     void register(Map<String,Object>b){
         String name=account(b),hash=encoder.encode(registrationPassword(b));
-        try{db.update("insert into fm_account values (?,?,?,?)",UUID.randomUUID(),name,name,hash);}
+        String nickname=name.substring(0,Math.min(name.length(),24));
+        try{db.update("insert into fm_account values (?,?,?,?)",UUID.randomUUID(),name,nickname,hash);}
         catch(DuplicateKeyException ex){throw conflict("账号已被注册，请换一个账号或直接登录。");}
     }
     void login(Map<String,Object>b,HttpServletRequest req,HttpServletResponse res){

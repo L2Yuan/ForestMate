@@ -215,7 +215,10 @@ class Personal {
             case "task-done","task-delete" -> {
                 UUID task=id(b,"id");if(action.equals("task-delete")&&db.queryForObject("select count(*) from fm_focus where task_owner=? and task_id=? and ended_at is null",Integer.class,u,task)>0)throw conflict("请先结束这项任务上的专注。");
                 if(action.equals("task-delete"))db.update("update fm_task set deleted=true where owner=? and id=?",u,task);
-                else if(b.get("done") instanceof Boolean done)db.update("update fm_task set done=? where owner=? and id=? and not deleted",done,u,task);
+                else if(b.get("done") instanceof Boolean done){
+                    if(db.update("update fm_task set done=? where owner=? and id=? and not deleted",done,u,task)==0)
+                        throw conflict("任务不存在。");
+                }
                 else throw bad("任务状态无效。");
             }
             case "map" -> {
